@@ -1,7 +1,7 @@
 ﻿import * as React from 'react';
 import { Container } from 'react-bootstrap';
 import { Loader, TopNav } from '@/components';
-import { BrowserRouter, Route, Switch, Redirect } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { OrderContextProvider } from '@/context/OrderContextProvider';
 import '@/theme/siteTheme.scss';
 import { ROUTES } from '@/routes';
@@ -19,25 +19,24 @@ const App = () => {
 				<BrowserRouter>
 					<TopNav />
 					<Container as="main">
-						<Switch>
-							<Redirect exact
-								from={ROUTES.HOME}
-								to={ROUTES.SHOP_1} />
-							<React.Suspense fallback={<Loader />}>
-								<Route exact
-									path={ROUTES.SHOP}>
-									<Redirect to={ROUTES.SHOP_1} />
-								</Route>
+						<React.Suspense fallback={<Loader />}>
+							<Routes>
+								<Route path={ROUTES.HOME}
+									element={<Navigate to={ROUTES.SHOP_1}
+										replace />} />
+								<Route path={ROUTES.SHOP}
+									element={<Navigate to={ROUTES.SHOP_1}
+										replace />} />
 								<Route path={ROUTES.SHOP_PARAMS}
-									component={Bookstore} />
+									element={<Bookstore />} />
 								<Route path={ROUTES.BASKET}
-									component={Basket} />
+									element={<Basket />} />
 								<Route path={ROUTES.ORDER}
-									component={Order} />
-							</React.Suspense>
-							<Route path="*"
-								component={Page404} />
-						</Switch>
+									element={<Order />} />
+								<Route path="*"
+									element={<Page404 />} />
+							</Routes>
+						</React.Suspense>
 					</Container>
 				</BrowserRouter>
 			</OrderContextProvider>

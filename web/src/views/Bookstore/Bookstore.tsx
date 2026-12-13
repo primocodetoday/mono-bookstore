@@ -4,7 +4,7 @@ import * as React from 'react';
 import BookstoreService from '@/services/BookstoreService'
 import { Col, Row, Pagination } from 'react-bootstrap';
 import { BookCard, Loader, Header } from '@/components';
-import { useParams, useHistory } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import './styles/bookstoreStyles.scss';
 
 export interface ParamTypes {
@@ -21,34 +21,35 @@ export type Book = {
 
 const Bookstore = () => {
 	const [books, setBooks] = React.useState<Book[]>([]);
+	const [isLoading, setIsLoading] = React.useState(true);
 	const { page } = useParams<ParamTypes>();
 	const [activePage, setActivePage] = React.useState(1);
 
 	React.useEffect(() => {
-		// clear state before update
-		setBooks(() => []);
+		let ignore = false;
+		setIsLoading(true);
+		setBooks([]);
 
-		function fetchBooks() {
-			BookstoreService
-				.getAll(+page)
-				.then(({data}) => {
-					setBooks((prevState) => {
-						return [...prevState, ...data];
-					});
-				})
-				.catch((err) => console.error('Server Error', err));
-		}
-		// simulate delay
+		BookstoreService
+			.getAll(+page)
+			.then(({ data }) => {
+				if (!ignore) setBooks(data);
+			})
+			.catch((err) => console.error('Server Error', err))
+			.finally(() => {
+				if (!ignore) setIsLoading(false);
+			});
 
-		fetchBooks();
-
+		return () => {
+			ignore = true;
+		};
 	}, [page]);
 
-	const history = useHistory();
+	const navigate = useNavigate();
 
 	const handlePagination = (nr: number) => {
 		setActivePage(nr);
-		history.push(`/shop/${nr}`);
+		navigate(`/shop/${nr}`);
 	};
 
 	const booksArray = books.map((book) => {
@@ -81,7 +82,7 @@ const Bookstore = () => {
 				</Pagination>
 			</Row>
 
-			{books.length ? <Row as="ul">{booksArray}</Row> : <Loader />}
+			{isLoading ? <Loader /> : <Row as="ul">{booksArray}</Row>}
 		</div>
 	);
 };

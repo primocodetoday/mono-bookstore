@@ -6,8 +6,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { postOrder } from '../api';
 import { useBasket } from '../basket/BasketContext';
+import { usePlaceOrder } from '../queries/orders';
 import { Snack } from './Snack';
 
 const receiverSchema = orderBodySchema.pick({
@@ -40,6 +40,7 @@ const fields = [
 export function OrderForm({ onPlaced }: { onPlaced: () => void }) {
   const { t } = useTranslation();
   const { state, dispatch } = useBasket();
+  const placeOrder = usePlaceOrder();
   const [sent, setSent] = useState(false);
   const [refused, setRefused] = useState(false);
 
@@ -61,7 +62,7 @@ export function OrderForm({ onPlaced }: { onPlaced: () => void }) {
         return;
       }
       try {
-        await postOrder(parsed.data);
+        await placeOrder.mutateAsync(parsed.data);
         onPlaced();
         setSent(true);
         dispatch({ type: 'reset' });

@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import i18n from 'i18next';
@@ -20,11 +21,13 @@ describe('OrderForm', () => {
     const user = userEvent.setup();
     render(
       <I18nextProvider i18n={i18n}>
-        <MemoryRouter>
-          <BasketProvider>
-            <OrderForm onPlaced={() => undefined} />
-          </BasketProvider>
-        </MemoryRouter>
+        <QueryClientProvider client={new QueryClient()}>
+          <MemoryRouter>
+            <BasketProvider>
+              <OrderForm onPlaced={() => undefined} />
+            </BasketProvider>
+          </MemoryRouter>
+        </QueryClientProvider>
       </I18nextProvider>,
     );
     await user.click(screen.getByRole('button', { name: 'Zamawiam i płacę' }));

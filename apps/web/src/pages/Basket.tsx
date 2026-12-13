@@ -1,21 +1,15 @@
-import { useQueries } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { fetchBook } from '../api';
 import { useBasket } from '../basket/BasketContext';
 import { formatPrice } from '../formatPrice';
+import { useBasketBooks } from '../queries/books';
 
 export function Basket() {
   const { t } = useTranslation();
   const { state, dispatch } = useBasket();
-  const queries = useQueries({
-    queries: state.order.map((line) => ({
-      queryKey: ['book', line._id],
-      queryFn: () => fetchBook(line._id),
-    })),
-  });
+  const queries = useBasketBooks(state.order);
   const rows = state.order.map((line, index) => ({
     line,
     book: queries[index]?.data,

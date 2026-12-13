@@ -1,20 +1,16 @@
 import { pageCount } from '@bookstore/contracts';
-import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { fetchBooks } from '../api';
 import { BookCard } from '../components/BookCard';
+import { useBooks } from '../queries/books';
 
 export function Bookstore() {
   const { t } = useTranslation();
   const params = useParams();
   const page = Number(params.page) || 1;
   const navigate = useNavigate();
-  const books = useQuery({
-    queryKey: ['books', page],
-    queryFn: () => fetchBooks(page),
-  });
+  const books = useBooks(page);
   const total = books.data?.metadata.total_records ?? 0;
   const pages = pageCount(total);
 

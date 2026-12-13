@@ -28,7 +28,7 @@ export const TopNav = () => {
 				<Nav className="ml-auto align-items-end h5">
 					<Nav.Link className="text-light text-uppercase font-weight-bolder"
 						as={NavLink}
-						exact
+						end
 						to={ROUTES.HOME}>
 						{t('shared.shop')}
 					</Nav.Link>

@@ -1,5 +1,5 @@
 ﻿import * as React from 'react';
-import { Button, Row, Col, Media, Card } from 'react-bootstrap';
+import { Button, Row, Col, Card } from 'react-bootstrap';
 import { SnackBar } from '@/components/SnackBar/SnackBar';
 import { addBook } from '@/context/actions';
 import { Book } from '@/views/Bookstore/Bookstore';
@@ -22,11 +22,9 @@ export const BookCard = ({ book }: BookCardProps) => {
 				sm={2}
 				className="px-2 ">
 				<Col sm={5}>
-					<Media>
-						<img className="img-fluid rounded border mx-auto mb-3"
-							src={coverUrl}
-							alt={title} />
-					</Media>
+					<img className="img-fluid rounded border mx-auto mb-3"
+						src={coverUrl}
+						alt={title} />
 				</Col>
 				<Col sm={7}
 					className="d-flex flex-column justify-content-between">

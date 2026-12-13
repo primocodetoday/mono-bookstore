@@ -27,8 +27,11 @@ Mongo, the catalog (Node 22), and nginx for the built pages. An empty catalog is
 ## Checks
 
 ```bash
-npm test
 npm run lint
 npm run fmt:check
+npm run typecheck
+npm test --workspace=@bookstore/web
+npm test --workspace=@bookstore/api
+npm test --workspace=@bookstore/contracts
 npm run build
 ```

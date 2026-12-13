@@ -5,9 +5,17 @@ on:
     branches:
       - develop
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,7 +23,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx oxlint
-      - run: npx oxfmt --check
-      - run: npx turbo test
-      - run: npx turbo build
+      - name: Lint
+        run: npm run lint -- --format=github
+      - name: Format
+        run: npm run fmt:check
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test shop
+        run: npm test --workspace=@bookstore/web
+      - name: Test catalog
+        run: npm test --workspace=@bookstore/api
+      - name: Test contracts
+        run: npm test --workspace=@bookstore/contracts
+      - name: Build
+        run: npm run build

@@ -1,11 +1,31 @@
 {
-  "name": "mono-bookstore",
+  "name": "bookstore",
   "private": true,
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22"
+  },
   "workspaces": [
-    "api",
-    "web"
+    "apps/*",
+    "packages/*"
   ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "test": "turbo test",
+    "lint": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "seed": "turbo seed"
+  },
   "devDependencies": {
-    "lerna": "^7.1.5"
+    "oxfmt": "^0.16.0",
+    "oxlint": "^1.22.0",
+    "turbo": "^2.6.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "mongodb-memory-server@10.4.3": true,
+    "fsevents@2.3.3": true
   }
 }

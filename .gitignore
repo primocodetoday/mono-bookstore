@@ -3,8 +3,11 @@
 .DS_Store
 .vscode
 
-#lerna
 node_modules
+dist
+.turbo
+coverage
+.env
 lerna-debug.log
 
 #api

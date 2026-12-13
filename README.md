@@ -1,30 +1,37 @@
-### About app
+# Bookstore
 
-It's a simple bookstore application created for the recruitment task and currently being expanded to get to know React, TS & Node better. 🆙
+A shop, a basket, and an order form. Polish and English. Amounts use a comma and two decimal places.
 
-### Branches 🔀
+## Run locally
 
-🌟 Context API & useReducer in TS
+Start Mongo, then the apps on the host:
 
-### Tech/framework used 🔧
+```bash
+docker compose up mongo -d
+npm install
+npm run dev
+```
 
-#### FrontEnd
+The shop is at http://localhost:8000 and the catalog at http://localhost:3000/api/v1. Copy `apps/api/.env.example` to `apps/api/.env` if you want the API to read a file. The example already points at `mongodb://127.0.0.1:27017/myFirstDatabase`.
 
-| Main Tech | React                      |
-|-----------|----------------------------|
-| Addons    | Axios, Formik, Yup, Lodash |
-| Styles    | Bootstrap, React-Bootstrap |
+`npm run dev` does not add sample books. `npm run seed` inserts them only when the catalog is empty.
 
-#### Backend
+## Full containers
 
-| Main Tech | Express    |
-|-----------|------------|
-| Addons    | Mongo, joi |
+```bash
+docker compose up --build
+```
 
-### Scripts
+Mongo, the catalog (Node 22), and nginx for the built pages. An empty catalog is filled before the catalog listens. The browser still calls http://localhost:3000/api/v1. Images are not pushed.
 
-| Command               | Description                |
-|-----------------------|----------------------------|
-| `npx lerna run dev`   | Open local dev server      |
-| `npx lerna run serve` | Create optimized preview   |
-| `npx lerna run build` | Create optimized web build |
+## Checks
+
+```bash
+npm run lint
+npm run fmt:check
+npm run typecheck
+npm test --workspace=@bookstore/web
+npm test --workspace=@bookstore/api
+npm test --workspace=@bookstore/contracts
+npm run build
+```

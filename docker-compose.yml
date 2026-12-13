@@ -1,0 +1,30 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - bookstore-mongo:/data/db
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      DB_URL: mongodb://mongo:27017/myFirstDatabase
+      PORT: "3000"
+      FRONT_HOST: http://localhost:8000
+    depends_on:
+      - mongo
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "8000:80"
+    depends_on:
+      - api
+
+volumes:
+  bookstore-mongo:
